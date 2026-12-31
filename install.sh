@@ -1,35 +1,59 @@
 #!/bin/sh
-# Installs the itqan-design skill in ~/.agents/skills, which Codex, Antigravity and other agents read.
-# If your agent keeps its skills somewhere else, add its folder: ./install.sh ~/.hermes/skills
+# Installs the itqan-design skill for the agents on this machine.
+#   ./install.sh                  every supported agent that is found here
+#   ./install.sh claude hermes    only these: claude, codex, antigravity, hermes
+#   ./install.sh ~/some/skills    any other agent, by its skills folder
 set -eu
 
 name=itqan-design
 src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/skills/$name
 main=$HOME/.agents/skills/$name
+claude=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
+hermes=${HERMES_HOME:-$HOME/.hermes}
 
-[ -f "$src/SKILL.md" ] || { echo "error: $src/SKILL.md not found" >&2; exit 1; }
+fail() { echo "error: $1; nothing was changed" >&2; exit 1; }
 
-for dir in "$@"; do
-    [ -d "$dir" ] || { echo "error: $dir is not a folder" >&2; exit 1; }
-    if [ -e "$dir/$name" ] && [ ! -L "$dir/$name" ]; then
-        echo "error: $dir/$name already exists and is not a link; nothing was changed" >&2
-        exit 1
-    fi
+[ -f "$src/SKILL.md" ] || fail "$src/SKILL.md not found"
+
+if [ $# -eq 0 ]; then
+    [ ! -d "$claude" ] || set -- "$@" claude
+    [ ! -d "$hermes" ] || set -- "$@" hermes
+fi
+
+# Codex and Antigravity read ~/.agents/skills, where the one real copy lives. The others get a link to it,
+# so one update reaches every agent.
+links=
+for agent in "$@"; do
+    case $agent in
+        codex | antigravity) continue ;;
+        claude) dir=$claude/skills ;;
+        hermes)
+            dir=$hermes/skills
+            # Hermes sorts skills into category folders. Keep an earlier install where it is.
+            for old in "$dir"/*/"$name"; do
+                [ ! -L "$old" ] || dir=$(dirname "$old")
+            done
+            ;;
+        *)
+            [ -d "$agent" ] || fail "$agent is not a supported agent or a folder"
+            dir=$agent
+            ;;
+    esac
+    [ -L "$dir/$name" ] || [ ! -e "$dir/$name" ] || fail "$dir/$name already exists and is not a link"
+    links="$links$dir
+"
 done
 
 if [ -e "$main" ] || [ -L "$main" ]; then
-    if [ -L "$main" ] || ! grep -q "^name: $name\$" "$main/SKILL.md" 2>/dev/null; then
-        echo "error: $main exists and is not a copy of $name; nothing was changed" >&2
-        exit 1
-    fi
+    { [ ! -L "$main" ] && grep -q "^name: $name\$" "$main/SKILL.md" 2>/dev/null; } || fail "$main exists and is not a copy of $name"
     rm -rf "$main"
 fi
 mkdir -p "$(dirname "$main")"
 cp -R "$src" "$main"
-echo "installed: $main"
+echo "installed: $main (Codex, Antigravity)"
 
-# The other folders get a link, so one update reaches every agent.
-for dir in "$@"; do
+printf '%s' "$links" | while IFS= read -r dir; do
+    mkdir -p "$dir"
     [ ! -L "$dir/$name" ] || rm "$dir/$name"
     ln -s "$main" "$dir/$name"
     echo "linked: $dir/$name"

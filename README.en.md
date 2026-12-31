@@ -1,23 +1,23 @@
-<p align="center"><img src="assets/banner.svg" alt="itqan-design - إتقان التصميم" width="100%"></p>
-
-<p align="center"><a href="README.md">العربية</a> · <b>English</b></p>
-
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e3b45c" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/ChatGPT_Codex-0f2a26" alt="ChatGPT Codex">
-  <img src="https://img.shields.io/badge/Antigravity-0f2a26" alt="Google Antigravity">
-  <img src="https://img.shields.io/badge/Node-22%2B-0f2a26" alt="Node 22+">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/name-dark.png">
+    <img src="assets/name-light.png" alt="itqan-design" width="560">
+  </picture>
 </p>
 
-A skill for coding agents that designs websites and apps. It asks you first and suggests ideas, then works through 14 design tools step by step and proves what each one left in the code. *Itqan* (إتقان) is Arabic for doing something with mastery and care.
+<p align="center">A skill that makes your coding agent work like a designer: it asks, suggests, then builds with 14 tools and proves the result.</p>
 
-<p align="center"><img src="assets/example.jpg" alt="The boarding section of a demo stable site: an Arabian horse behind the stretched Arabic word for boarding" width="100%"></p>
+<p align="center">Claude Code &nbsp;·&nbsp; Codex &nbsp;·&nbsp; Antigravity &nbsp;·&nbsp; Hermes Agent</p>
 
-A section of a demo site for a stable, built with an earlier version of the skill. The stable is fictional and the photo is free to use.
+<p align="center"><a href="README.md">العربية</a> &nbsp;|&nbsp; <b>English</b></p>
+
+<br>
+
+<img src="assets/stable.jpg" alt="Al Mada stable website: an Arabian horse standing on a stretched letter of the stable's name" width="100%">
+
+<p align="center"><sub>A demo site for a stable: its name became the ground the horse stands on.</sub></p>
 
 ## Install
-
-You need Node 22 or later, Git, and Chrome, Edge or Chromium. On macOS or Linux:
 
 ```sh
 git clone https://github.com/3bdALR7mann/itqan-design.git
@@ -25,107 +25,63 @@ cd itqan-design
 ./install.sh
 ```
 
-This installs the skill in `~/.agents/skills`, the folder Codex and Antigravity read, and then downloads the tools' guides. Open a new session after installing.
+It installs for every supported agent it finds on your machine. Open a new session, then call it with your request:
 
-<details>
-<summary>Other ways to install</summary>
+| Agent | Command | Install for it alone |
+|---|---|---|
+| **Claude Code** | `/itqan-design` | `./install.sh claude` |
+| **Codex** | `$itqan-design` | `./install.sh codex` |
+| **Antigravity** | `/itqan-design` | `./install.sh antigravity` |
+| **Hermes Agent** | `/itqan-design` | `./install.sh hermes` |
 
-<br>
-
-**An agent with its own folder:** add the folder to the command, and it is linked to the same copy:
-
-```sh
-./install.sh ~/path/to/agent/skills
-```
-
-**Without cloning:**
-
-```sh
-npx skills add 3bdALR7mann/itqan-design
-```
-
-With this method the tools' guides are downloaded on first use.
-
-</details>
-
-## Use
-
-Call the skill by name with your request:
-
-| Tool | Command |
-|---|---|
-| Codex | `$itqan-design` |
-| Antigravity | `/itqan-design` |
-
-Examples:
-
-- "A website for a flower shop in Salmiya called Ward Nada"
-- "Improve the bookings dashboard and keep its identity"
-- "Show me 3 directions for an app that splits the bill between friends"
-
-Small edits, such as a color or a line of text, are done directly without the stages.
+You need macOS or Linux, Node 22 or later, and Chrome, Edge or Chromium. For another agent, pass the path of its skills folder.
 
 ## How it works
 
-### It asks first
+> **You:** I want a website for a flower shop in Salmiya called Ward Nada
 
-There are two rounds, and no design work starts before your answers:
+1. **It asks.** What visitors should feel, how much motion, where images come from, and what you never want to see.
+2. **It suggests.** Three big ideas for your project, plus a numbered list of motion ideas to pick from.
+3. **It builds step by step.** Direction, foundation, components, motion, polish, review.
+4. **It proves the result.** A checker opens the page at phone, tablet and desktop sizes, and rejects it if an idea you picked is missing or a tool was never used.
 
-1. **What do you want?** Any design you have in mind, the feeling, how much motion, where images come from, who uses it, and what you never want to see.
-2. **Suggestions for your project:** three big ideas, plus a numbered list of motion ideas to pick from.
+*Itqan* (إتقان) is Arabic for doing something with mastery and care. The instructions are written in Arabic, and the skill replies in your language.
 
-Every idea you pick is required, and dropping one needs your approval.
+## Before and after
 
-### Then it works step by step
+A bookings dashboard for a car wash. The request: let staff move the queue quickly and see who is late.
 
-It only moves on once the tools of the current step are proven:
-
-| Step | What happens | Tools |
-|---|---|---|
-| **1. Direction** | Colors, type, and the page's story in scenes | Taste Skill |
-| **2. Foundation** | A complete static page with real content | UI Skills, shadcn/ui, Lucide |
-| **3. Signature components** | Details that serve the ideas you picked | Cult UI, React Bits, Galaxy, Embla |
-| **4. Motion** | Transitions and scroll scenes | Motion Design, Motion, GSAP |
-| **5. Polish** | Every button and form is tried | Make Interfaces Feel Better |
-| **6. Review** | Every section is photographed and its weakest part fixed | Impeccable, unslop-anything |
-
-### Then it proves the result
-
-The checker reads the code the page really loads, then opens the page at three sizes. A component that is installed but never used does not count. This is its answer to a still page whose owner asked for strong motion (translated from Arabic):
-
-> **Checker:** The user chose strong motion, and the first screen is completely still after loading. Add something from their idea that moves on its own.
->
-> Not complete: 14 of 14 tools proven. The design is not ready, so do not deliver it.
-
-It also catches Arabic text in a font without Arabic letters, button labels broken over two lines, links that go nowhere, small touch targets and weak contrast.
-
-## Generated images
-
-If the agent has an image tool, it uses that. Otherwise it uses Nano Banana with your own Gemini key in `GEMINI_API_KEY`, which costs about 5 cents per image. It can also split an image into layers that move at different speeds. This part is experimental.
-
-## Limits
-
-- **The checker measures the minimum.** It proves that the tools were used and the page is sound. Whether it is beautiful is for your eyes to judge.
-- **Some agents stop early.** If the last reply does not start with "✓ ناجح" (passed), tell it to continue.
-- **Mobile apps** (Expo and Swift) use only the tools that work there, and only their code is checked.
-- **A full run is long** and uses more of your agent's allowance than a normal request.
-- **Publishing needs your permission.** The skill never uploads or publishes anything by itself.
-
-## Files
-
-| File | Contents |
+| Before | After |
 |---|---|
-| [SKILL.md](skills/itqan-design/SKILL.md) | Rules, questions and stages |
-| [steps.md](skills/itqan-design/references/steps.md) | The six steps |
-| [ideas.md](skills/itqan-design/references/ideas.md) | The idea bank |
-| [direction.md](skills/itqan-design/references/direction.md) | Choosing the direction and images |
-| [tools.md](skills/itqan-design/references/tools.md) | Each tool's role, and what to do when they disagree |
-| [arabic.md](skills/itqan-design/references/arabic.md) | Type and motion rules for Arabic |
-| [scripts](skills/itqan-design/scripts) | The steps, the checker and image generation |
+| <img src="assets/dashboard-before.jpg" alt="Before: a purple header and a plain table"> | <img src="assets/dashboard-after.jpg" alt="After: late cars at the top and the queue split into stages"> |
 
-The instructions are written in Arabic, and the skill replies in the user's language.
+## From a blank page
 
-## Tools and their licenses
+A flower shop that should feel like a printed catalog: white paper, one large photo, few words.
+
+<img src="assets/flowers.jpg" alt="Ward Nada website: a large bouquet of white roses beside the shop's name" width="100%">
+
+<sub>All three are demo projects built with earlier versions of the skill. The photos are free to use.</sub>
+
+## Before you start
+
+- **The checker measures the minimum.** It proves the page is sound and the tools were used. Beauty is for your eyes to judge.
+- **A full run is long** and uses more of your agent's allowance than a normal request. If it stops before "✓ ناجح" (passed), tell it to continue.
+- **It publishes nothing** without your permission.
+
+<details>
+<summary><b>Generated images</b></summary>
+
+<br>
+
+If the agent has an image tool, it uses that. Otherwise it uses Nano Banana with your own Gemini key in `GEMINI_API_KEY`, which costs about 5 cents per image. This part is experimental.
+
+</details>
+
+<details>
+<summary><b>The 14 tools and their licenses</b></summary>
+
+<br>
 
 This repository does not contain the tools' files. They are downloaded from their sources to your machine, each under its owners' license:
 
@@ -146,6 +102,8 @@ This repository does not contain the tools' files. They are downloaded from thei
 | [Motion](https://github.com/motiondivision/motion) | MIT |
 | [GSAP](https://github.com/greensock/GSAP) | [GSAP standard "no charge" license](https://gsap.com/standard-license) |
 
-## License
+</details>
 
-[MIT](LICENSE).
+<br>
+
+Released under the [MIT](LICENSE) license.
