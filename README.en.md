@@ -93,12 +93,9 @@ It only moves on once the tools of the current step are proven:
 
 The checker reads the code the page really loads, then opens the page at three sizes. A component that is installed but never used does not count. This is its answer to a still page whose owner asked for strong motion (translated from Arabic):
 
-```text
-✗ page
-  [still] The user chose strong motion, and the first screen is completely still after loading. Add something from their idea that moves on its own
-
-✗ Not complete: 14 of 14 tools proven. The design is not ready, so do not deliver it.
-```
+> **Checker:** The user chose strong motion, and the first screen is completely still after loading. Add something from their idea that moves on its own.
+>
+> Not complete: 14 of 14 tools proven. The design is not ready, so do not deliver it.
 
 It also catches Arabic text in a font without Arabic letters, button labels broken over two lines, links that go nowhere, small touch targets and weak contrast.
 
